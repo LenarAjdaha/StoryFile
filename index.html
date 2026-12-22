@@ -91,6 +91,12 @@ h2{font:700 1.25rem/1.3 Georgia,serif;color:var(--accent);margin:0 0 4px}
 .fi .b{flex:1;min-width:0}.fi .fw{font-weight:700;color:var(--accent);font-size:1.05rem}.fi .fr{margin-top:2px}
 .fi .fc{color:var(--muted);font-size:.9rem;font-style:italic;margin-top:4px}
 .empty{padding:24px 16px;color:var(--muted);margin:0}
+
+/* Level 3 и Level 4: «Кислотный лайм на чернильной ночи» */
+:root:is([data-level="3"],[data-level="4"]){--bg:#f2f3ea;--card:#fbfbf5;--text:#0a0c14;--muted:#4e5468;--accent:#3f6b00;--btn:#c8ff3d;--btntext:#0a0c14;--line:rgba(78,84,104,.24);--ok:#1f7a45;--del:#b4281a;--shadow:rgba(10,12,20,.15);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:is([data-level="3"],[data-level="4"]):not([data-theme="light"]){--bg:#0a0c14;--card:#141828;--text:#e9ecf7;--muted:#9aa1bd;--accent:#c8ff3d;--btn:#c8ff3d;--btntext:#0a0c14;--line:rgba(154,161,189,.3);--ok:#7be0a6;--del:#ff8a7a;--shadow:rgba(0,0,0,.6);color-scheme:dark}}
+:root:is([data-level="3"],[data-level="4"])[data-theme="dark"]{--bg:#0a0c14;--card:#141828;--text:#e9ecf7;--muted:#9aa1bd;--accent:#c8ff3d;--btn:#c8ff3d;--btntext:#0a0c14;--line:rgba(154,161,189,.3);--ok:#7be0a6;--del:#ff8a7a;--shadow:rgba(0,0,0,.6);color-scheme:dark}
+.fi .spk:last-child{color:var(--del,var(--text))}
 </style>
 </head>
 <body>
@@ -313,7 +319,7 @@ function render(){
 function go(i){cur=i;store(ck(),String(i));try{history.replaceState(null,'',hashFor(i))}catch(e){}render();window.scrollTo(0,0)}
 function paintLv(){
   for(var q=1;q<=4;q++)document.getElementById('lv'+q).setAttribute('aria-pressed',String(lv===q));
-  document.getElementById('rng').textContent='№ 1–'+T.length}
+  document.getElementById('rng').textContent='№ 1–'+T.length;root.setAttribute('data-level',String(lv))}
 function setLevel(n){
   if(n===lv)return;store(ck(),String(cur));closeSheet();closeFav();loadLevel(n,0);paintLv();
   try{history.replaceState(null,'',hashFor(cur))}catch(e){}render();window.scrollTo(0,0)}
